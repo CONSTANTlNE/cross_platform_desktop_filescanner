@@ -475,7 +475,12 @@
   let searchTimer;
   el.search.addEventListener('input', () => {
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => { state.search = el.search.value; reload(false); }, 80);
+    searchTimer = setTimeout(() => {
+      state.search = el.search.value;
+      // the "not searchable" files can never match a contents search, so a new search drops that filter
+      if (state.cfilter !== 'all') return setCfilter('all');
+      reload(false);
+    }, 80);
   });
 
   el.chips.addEventListener('click', (e) => {
@@ -505,6 +510,8 @@
     reload(false);
   };
   document.addEventListener('setcfilter', (e) => setCfilter(e.detail));
+  // leaving the Files tab also drops it, so the user never comes back to a partial list
+  document.addEventListener('tabshown', (e) => { if (e.detail !== 'files' && state.cfilter !== 'all') setCfilter('all'); });
   // keep the per-file icons fresh while the indexer works in the background
   let idxTimer = 0;
   window.api.on('index:progress', () => {

@@ -53,13 +53,20 @@
     const bad = s ? s.total - s.ok : 0;
     const show = !!s && App.settings && App.settings.ui.searchMode === 'content' && bad > 0;
     $('idxNotice').hidden = !show;
-    if (!show) return;
+    if (!show) {
+      // nothing left to show (e.g. indexing finished): never keep the filter on without its Cancel button
+      if (filtered && s && !bad) document.dispatchEvent(new CustomEvent('setcfilter', { detail: 'all' }));
+      return;
+    }
+    $('idxNotice').classList.toggle('filtering', filtered);
     const parts = [];
     if (s.pending) parts.push(t('notice.pending', { n: App.fmtNum(s.pending) }));
     if (s.empty) parts.push(t('notice.empty', { n: App.fmtNum(s.empty) }));
     if (s.error) parts.push(t('notice.error', { n: App.fmtNum(s.error) }));
     if (s.tooBig) parts.push(t('notice.toobig', { n: App.fmtNum(s.tooBig) }));
-    $('idxNoticeText').textContent = t('notice.lead', { n: App.fmtNum(bad), total: App.fmtNum(s.total) }) + ' — ' + parts.join(', ');
+    $('idxNoticeText').textContent = filtered
+      ? t('notice.filtered', { n: App.fmtNum(bad), total: App.fmtNum(s.total) })
+      : t('notice.lead', { n: App.fmtNum(bad), total: App.fmtNum(s.total) }) + ' — ' + parts.join(', ');
     $('idxNoticeIndex').hidden = running || !s.pending;
     $('idxNoticeShow').hidden = filtered;
     $('idxNoticeCancel').hidden = !filtered;

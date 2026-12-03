@@ -25,7 +25,7 @@ Text is whitespace-normalized and capped at 1,000,000 characters per file.
 ## Visibility of the index state
 - Every row has a status icon (column after Name); the state is computed live (`CSTATE` in db.js): a file changed since indexing counts as `pending` again. Tooltips explain each state.
 - The list filter `cfilter` (all, ok, notok, pending, empty, error, toobig) is applied in `buildWhere`, so counts, ids and range selection all respect it. There is no toolbar dropdown for it (removed on request); it is driven by the notice bar.
-- In Contents mode a notice bar (`#idxNotice`) lists how many files are not searchable and why, with "Index now" and "Show them" (= filter `notok`). While the filter is active "Show them" turns into "Cancel filter". Leaving Contents mode resets the filter.
+- In Contents mode a notice bar (`#idxNotice`) lists how many files are not searchable and why, with "Index now" and "Show them" (= filter `notok`). The buttons sit right after the text. While the filter is active the bar is highlighted, says that only non-searchable files are shown, and "Show them" turns into "✕ Show all files". The filter resets itself on: typing in the search box, leaving the Files tab, leaving Contents mode, or when no non-searchable files remain.
 - Starting indexing shows a toast with the file count; progress row + completion toast/OS notification follow. Rows refresh every ~2.5 s while indexing.
 - Settings > Content search shows totals, a coverage bar, counts per state, scanned-PDF count, text volume, last indexed time and a per-extension table (`db.contentStats`).
 

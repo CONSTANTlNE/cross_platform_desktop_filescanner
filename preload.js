@@ -42,6 +42,7 @@ contextBridge.exposeInMainWorld('api', {
   getLocale: (lang) => ipcRenderer.invoke('i18n:get', lang),
   skipGroups: () => ipcRenderer.invoke('skip:groups'),
   appInfo: () => ipcRenderer.invoke('app:info'),
+  openContact: (kind) => ipcRenderer.invoke('contact:open', kind),
   on: (channel, cb) => {
     if (!EVENTS.has(channel)) return () => {};
     const handler = (_e, data) => cb(data);

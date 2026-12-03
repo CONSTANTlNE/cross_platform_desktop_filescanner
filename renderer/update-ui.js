@@ -82,4 +82,7 @@
 
   document.addEventListener('settings', () => { $('updAuto').checked = App.settings.updates.check; });
   document.addEventListener('langchange', showBar);
+
+  // About page > developer contact: main owns the addresses, the renderer only names which one
+  document.querySelectorAll('[data-contact]').forEach((b) => b.addEventListener('click', () => window.api.openContact(b.dataset.contact)));
 })();

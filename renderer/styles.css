@@ -184,7 +184,9 @@ button.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
 .ci svg { display: block; }
 .ci-ok { color: #16a34a; } .ci-pending { color: var(--muted); } .ci-empty { color: #d97706; } .ci-error { color: #dc2626; } .ci-toobig { color: var(--muted); }
 #idxNotice { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: color-mix(in srgb, #d97706 14%, var(--bg)); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-#idxNoticeText { flex: 1; min-width: 200px; }
+#idxNoticeText { min-width: 0; margin-right: 6px; }
+#idxNotice.filtering { background: color-mix(in srgb, #d97706 30%, var(--bg)); }
+#idxNotice.filtering #idxNoticeText { font-weight: 600; }
 .cov { margin: 10px 0 6px; }
 .cov-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
 .pct { color: var(--muted); font-weight: 400; }
@@ -214,6 +216,9 @@ mark { background: color-mix(in srgb, var(--accent) 32%, transparent); color: in
 .about-head h1 { margin: 0 0 4px; font-size: 22px; }
 .about-page h2 { margin: 0 0 8px; font-size: 16px; }
 .about-page p { line-height: 1.55; margin: 0; }
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+.contacts button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; }
+.contacts svg { flex: none; color: var(--accent); }
 .steps { margin: 0; padding-left: 1.3em; line-height: 1.55; }
 .steps li { margin: 0 0 7px; }
 .limits { border-left: 4px solid #d97706; }

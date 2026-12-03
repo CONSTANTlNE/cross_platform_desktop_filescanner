@@ -269,6 +269,12 @@ ipcMain.handle('preview:get', async (_e, p) => {
   });
 });
 
+// Developer contact links (About page). Fixed list: the renderer cannot pass a URL.
+const CONTACTS = { email: 'mailto:gmta.constantine@gmail.com', telegram: 'https://t.me/Gmta_constantine' };
+ipcMain.handle('contact:open', (_e, kind) => {
+  if (Object.hasOwn(CONTACTS, kind)) return shell.openExternal(CONTACTS[kind]).catch(() => {});
+});
+
 ipcMain.handle('clipboard:write', (_e, text) => {
   if (typeof text === 'string' && text.length <= 4096) clipboard.writeText(text);
 });
